@@ -32,13 +32,15 @@ Theorem 2 gives an unconditional extension to infinitely many values of n. Secti
 
 [BrowkinBrzezinski.lean](BrowkinBrzezinski.lean) defines the signed polynomials. A congruence modulo 8191 excludes vanishing proper subsums on an infinite subsequence. [TenTermTheorem.lean](TenTermTheorem.lean) uses distinct 2-adic valuations to treat every positive exponent. The [arithmetic check](verification/check_ten.py) independently verifies the polynomial and coefficient calculations using the [certificate](certificates/Ten-term-identity.json).
 
-The conjecture is due to [Browkin and Brzeziński](https://doi.org/10.1090/S0025-5718-1994-1218341-2). The definitions of height, subsum condition and quality in the statement file follow [PaperLib](https://github.com/google-deepmind/formal-papers/tree/4573418837ba257bb7b870b5536c64527b803642/PaperLib/NumberTheory/UnitEquation/NConjecture). The proof uses its sequence criterion for the lower bound. Section 2 also describes a second argument using [Granville’s degree bound](https://arxiv.org/abs/2611.39170).
+The conjecture is due to [Browkin and Brzeziński](https://doi.org/10.1090/S0025-5718-1994-1218341-2). The definitions of height, subsum condition and quality in the statement file follow [PaperLib](https://github.com/google-deepmind/formal-papers/tree/4573418837ba257bb7b870b5536c64527b803642/PaperLib/NumberTheory/UnitEquation/NConjecture). The lower bound uses the sequence criterion from the same source. Section 2 also describes a second argument using [Granville’s degree bound](https://arxiv.org/abs/2611.39170).
 
 The two original proof modules use Lean 4.36.0. The comparison states the height and quality definitions in Mathlib and derives failure of the uniform bound for each allowed exponent directly from the divergence theorem.
 
 ## Reproducing the checks
 
-The [toolchain](lean-toolchain) selects Lean 4.36.0. The [manifest](lake-manifest.json) pins [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) and [PaperLib](https://github.com/google-deepmind/formal-papers/tree/4573418837ba257bb7b870b5536c64527b803642) together with their dependencies. Use Git, Elan, Python 3.10 or later and 64-bit Linux with Bubblewrap.
+The [toolchain](lean-toolchain) selects Lean 4.36.0. The [manifest](lake-manifest.json) pins [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) and its dependencies. The [three PaperLib modules](PaperLib/NumberTheory/UnitEquation/NConjecture) contain the definitions and lemmas used in the proof. They retain the original declaration names and proofs from [revision `4573418`](https://github.com/google-deepmind/formal-papers/tree/4573418837ba257bb7b870b5536c64527b803642/PaperLib/NumberTheory/UnitEquation/NConjecture). The build requires no separate checkout of FormalPapers.
+
+Use Git, Elan, Python 3.10 or later and 64-bit Linux with Bubblewrap.
 
 ```sh
 lake exe cache get
@@ -57,7 +59,7 @@ Comparator matched all selected statements locally. Lean, Con-Ron and NanoDa acc
 
 AI tools assisted with research, programming, writing and formalization. GPT-6.2 Astra was the principal AI tool used in developing the proofs. OpenAI Codex (GPT-6) prepared the comparison, checked the theorem statements against the preprint and ran the local tests. The preprint has not undergone peer review.
 
-[Creative Commons Attribution 4.0 International](LICENSE) applies to the original material. [Dependency notices](THIRD-PARTY-NOTICES.txt) include the upstream licenses for PaperLib, Lean and the other dependencies.
+[Creative Commons Attribution 4.0 International](LICENSE) applies to the original material. The PaperLib excerpts retain their Apache 2.0 license. [Third-party notices](THIRD-PARTY-NOTICES.txt) give the sources and license texts.
 
 ## Related work
 

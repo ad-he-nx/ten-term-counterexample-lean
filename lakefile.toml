@@ -3,9 +3,13 @@ version = "2.0.0"
 defaultTargets = ["TenTermTheorem", "Challenge", "Solution"]
 
 [[require]]
-name = "FormalPapers"
-git = "https://github.com/google-deepmind/formal-papers"
-rev = "4573418837ba257bb7b870b5536c64527b803642"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "PaperLib"
+globs = ["PaperLib.**"]
 
 [[lean_lib]]
 name = "BrowkinBrzezinski"

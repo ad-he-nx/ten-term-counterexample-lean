@@ -1,7 +1,24 @@
-The definitions of height, subsum condition, tuple quality and cofinite quality in Challenge.lean and Solution.lean follow PaperLib, NumberTheory.UnitEquation.NConjecture (Quality, Subsum, Conjectures), Google DeepMind. The definitions have been restated for the comparison, with the height and quality functions in the TenTerm namespace. The proofs use the upstream sequence criterion. PaperLib is licensed under Apache 2.0. The dependency notices and license texts follow.
+PaperLib excerpts
+Google DeepMind, FormalPapers, revision 4573418837ba257bb7b870b5536c64527b803642
+https://github.com/google-deepmind/formal-papers/tree/4573418837ba257bb7b870b5536c64527b803642/PaperLib/NumberTheory/UnitEquation/NConjecture
+SPDX-License-Identifier: Apache-2.0
+
+The directory PaperLib/NumberTheory/UnitEquation/NConjecture contains selected
+declarations from three files in the revision above. The local copies omit
+unrelated results and use only the imports required for the selected material.
+The definitions, theorem statements and proof bodies retained from the source
+are unchanged. The original source line ranges are listed below.
+
+Quality.lean      58–62, 69–77, 91–105, 122–124, 155–168, 266–277, 336–340, 368–466
+Subsum.lean       55–57, 63–72, 78–93, 107–114
+Conjectures.lean  58, 63, 67–93
+
+Challenge.lean and Solution.lean restate the definitions of height, the subsum
+condition and quality in the TenTerm namespace. The proof uses the sequence
+criterion from Quality.lean. The Apache 2.0 license text for FormalPapers
+appears below.
 
 ========================================================================
-TauCeti  https://github.com/TauCetiProject/TauCeti  d91980bdc255e6e50506be147ad9bcb88eb9fcc0
 mathlib  https://github.com/leanprover-community/mathlib4  fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 
                                  Apache License
@@ -212,8 +229,6 @@ LeanSearchClient  https://github.com/leanprover-community/LeanSearchClient  4fb5
 Qq  https://github.com/leanprover-community/quote4  ff055a2fcc835935e0ae607339b455a5f5896b4b
 aesop  https://github.com/leanprover-community/aesop  66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
 batteries  https://github.com/leanprover-community/batteries  b4b25a3886a16daacaf6615c2eea7170a6e8f458
-cslib  https://github.com/leanprover/cslib  22b39634cb3dc80d829683ad1f65c5680b722309
-cslib-frontier  https://github.com/cslib-community/cslib-frontier.git  3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c
 importGraph  https://github.com/leanprover-community/import-graph  8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
 plausible  https://github.com/leanprover-community/plausible  054b228ce0ac61d767c6e71ba73a24728f191b72
 proofwidgets  https://github.com/leanprover-community/ProofWidgets4  2f0f3520daeac2d9310ff25b7a877a0e5cdaa203

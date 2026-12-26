@@ -39,8 +39,10 @@ sources:
       - Google DeepMind
     id: https://github.com/google-deepmind/formal-papers/tree/4573418837ba257bb7b870b5536c64527b803642/PaperLib/NumberTheory/UnitEquation/NConjecture
     relationship: background
-    note: Definitions of height, subsums and quality, and the criterion for a lower bound along
-      a sequence.
+    note: The local excerpts from Quality.lean, Subsum.lean and Conjectures.lean retain
+      the definitions of height, subsums and quality and the sequence criterion for a lower
+      bound. The selected declarations and proofs are unchanged. The imports are limited to
+      Mathlib and the local excerpts.
   - type: paper
     title: A sum formula for finite subspaces in function fields and extensions of the abc-conjecture
     authors:
