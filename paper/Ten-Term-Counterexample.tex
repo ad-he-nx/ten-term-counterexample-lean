@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[paper=a4paper,top=26.4mm,bottom=26mm,left=26mm,right=26mm,headheight=22.5pt,headsep=17pt,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs,xcolor,fancyhdr,titlesec}
+\usepackage[unicode,bookmarksopen,colorlinks]{hyperref}
+\setmainfont{Latin Modern Roman}[Ligatures=TeX]
+\setsansfont{Latin Modern Sans}[Ligatures=TeX]
+\setmonofont{Latin Modern Mono}[Scale=0.93]
+\setmathfont{Latin Modern Math}
+\newfontface\headline{Open Sans Semibold}[ItalicFont={Open Sans Semibold Italic}]
+\definecolor{navy}{HTML}{183653}
+\definecolor{teal}{HTML}{006B61}
+\definecolor{ink}{HTML}{172432}
+\definecolor{linecol}{HTML}{A9BDC8}
+\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,pdfauthor={Adam Henriksson},
+  pdftitle={A ten-term counterexample to the Browkin–Brzeziński n-conjecture},pdfsubject={Revised December 26, 2026},pdfkeywords={Diophantine equations, Browkin–Brzeziński, n-conjecture, Lean 4}}
+\edef\preprintid{\mdfivesum file{\jobname.tex}}
+\AddToHook{shipout/firstpage}{\special{pdf:trailerid [<\preprintid> <\preprintid>]}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\small\color{teal}\thepage}
+\fancyhead[LO,RE]{\sffamily\small\color{navy}A ten-term counterexample to the Browkin–Brzeziński \textit{n}-conjecture}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linecol}\leaders\hrule height .35pt\hfill}}
+\fancypagestyle{front}{\fancyhf{}\renewcommand{\headrule}{}\fancyfoot[C]{\sffamily\small\color{teal}\thepage}}
+\setlength{\parindent}{12pt}\setlength{\parskip}{0pt plus .6pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.024}\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\lefthyphenmin=3\righthyphenmin=3\hyphenpenalty=900
+\titleformat{\section}{\sffamily\bfseries\Large\color{navy}}{\thesection.}{.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{navy}}{\thesubsection.}{.65em}{}
+\titlespacing*{\section}{0pt}{15pt plus 2pt minus 1pt}{9pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 1pt}{5pt}
+\newcommand{\frontmatter}[2]{%
+\thispagestyle{front}
+\vspace*{0pt}
+{\centering\color{navy}
+{\headline\fontsize{17.06}{20.5}\selectfont #1\par}
+\vspace{14.5pt}
+{\fontsize{12.2}{14.4}\selectfont Adam Henriksson\par}
+{\sffamily\small\color{teal}8 December 2026\enspace\textperiodcentered\enspace Revised 26 December 2026\par}}
+\vspace{24pt}
+{\noindent\textbf{\color{navy}Abstract.}\enspace #2\par}\vspace{5pt}}
+\newcommand{\labelhead}[1]{\par\addvspace{6pt}\noindent\textbf{\color{navy}#1.}\enspace\ignorespaces}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\parthead}[1]{\labelhead{#1}}
+\newcommand{\lead}[1]{\labelhead{#1}}
+\newcommand{\ai}{\par\addvspace{10pt}\begingroup\small \noindent\textbf{\color{navy}Use of AI tools.} AI tools assisted with the research, programming, drafting, revision and Lean formalization. GPT-6.2 Astra was the principal AI tool used in developing the proof. Responsibility for the content remains with the author.\par\endgroup}
+\newcommand{\refs}{\pdfbookmark[1]{References}{biblio}\section*{References}\small\setlength{\parskip}{3.3pt}\setlength{\emergencystretch}{4em}}
+\newcommand{\refitem}[2]{\par\begingroup\hangindent=2.4em\hangafter=1\noindent\makebox[2.4em][l]{[#1]}#2\par\endgroup}
+\urlstyle{same}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\PP}{\mathbb P}\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}\newcommand{\ep}{\varepsilon}
+\newcommand{\rad}{\operatorname{rad}}\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\calO}{\mathcal O}\newcommand{\dd}{\,\mathrm d}\newcommand{\wt}{\widetilde}
+\newcommand{\rd}{\operatorname{rd}}\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\hgt}{\operatorname{ht}}\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\closure}{\overline}
+\newcommand{\blacksq}{\hfill\qedsymbol}
+\newcommand{\vv}{\nu_2}
+\newcommand{\BB}{Browkin--Brzeziński}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\frontmatter{A ten-term counterexample to the\\Browkin–Brzeziński {\itshape n}-conjecture}{The Browkin--Brzeziński \(n\)-conjecture concerns \(n\) nonzero integers with sum zero, collective gcd one and no vanishing nonempty proper subsum. For every \(\varepsilon>0\) it predicts \(H\ll_{n,\varepsilon}R^{2n-5+\varepsilon}\), where \(H\) is the largest absolute value and \(R\) is the product of the distinct primes dividing at least one entry. For \(n=10\) the bound fails for every \(0<\varepsilon<1\). For each integer \(k\ge1\), setting \(t=2^k\) in a ten-term identity gives \(H\asymp t^{32}\) and \(R=O(t^2)\). A Pell equation yields infinitely many \(n\) for which the limit superior of the quality \(\log H/\log R\) is at least \(2n-4\). Under \(abc\), the quality tends to \(2n-4\) along each family. The proof is computer-assisted. Lean~4 verifies Theorem~1 for every \(k\ge1\). This preprint has not undergone peer review.}
+
+\sect{Introduction}
+The \(abc\) conjecture of Masser [7] and Oesterlé [8] compares the size of three integers with sum zero to the product of the distinct primes dividing their product. Browkin and \mbox{Brzeziński} [1] proposed the following extension to \(n\ge3\) integers. Call \(a=(a_1,\ldots,a_n)\) \emph{admissible} if its entries are nonzero integers with collective gcd one, their sum is zero and no nonempty proper subcollection sums to zero. Write
+\[
+ H(a)=\max_i |a_i|,\qquad R(a)=\prod_{p\mid a_1\cdots a_n}p ,
+\]
+where the product is over distinct positive primes. The number \(\log H(a)/\log R(a)\) is called the quality of \(a\). In [1, §2] it is conjectured that, for fixed \(n\), the quality of admissible tuples is bounded, and that its limit superior over distinct admissible tuples is equal to \(2n-5\). Browkin and Brzeziński proved that the limit superior is at least \(2n-5\). The conjectured value predicts, for each \(\varepsilon>0\), a constant \(C_{n,\varepsilon}>0\) such that
+\[
+                         H(a)\le C_{n,\varepsilon}\,R(a)^{2n-5+\varepsilon} \qquad\text{for all admissible }a.
+                                                                    \tag{1}
+\]
+For \(n=3\) this is the \(abc\) conjecture. Only the collective gcd is required to be one, so two entries may share a prime factor. Stronger coprimality conditions are also studied in [5, Conjecture 1.2].
+
+\lead{Theorem 1}For every integer \(k\ge1\), put \(t=2^k\) and \(A=t^2-1\). The following ten integers form an admissible tuple.
+\[
+\begin{aligned}
+ a_1&=(t+1)^{27}(t-1)^5, &a_2&=-(t-1)^{27}(t+1)^5,\\
+ a_3&=-2^{16}t^{27},      &a_4&=2^{16}t^5,\\
+ a_5&=11\cdot2^{16}t^{15}A, &a_6&=55\cdot2^{16}t^{13}A^3,\\
+ a_7&=13\cdot2^{16}t^{11}A^5, &a_8&=-13\cdot2^{10}t^5A^{11},\\
+ a_9&=-55\cdot2^6t^3A^{13}, &a_{10}&=-11\cdot2^2t A^{15}.
+\end{aligned}                                                         \tag{2}
+\]
+They satisfy
+\[
+            H(a)\ge t^{32}/32,\qquad R(a)\le1430(t^2-1).
+\]
+In particular, \(H(a)/R(a)^{15+\varepsilon}\to\infty\) for every \(0<\varepsilon<1\), so no constant \(C_{10,\varepsilon}\) satisfies (1) for such an \(\varepsilon\).
+
+For \(n=10\) the limit superior of the quality is therefore at least \(16\), exceeding the conjectured value \(15\). The construction gives no upper bound and does not address the cases \(5\le n\le9\).
+
+The ten integers come from an identity between polynomials in \(t\). Granville [4] recently studied such identities in connection with extensions of the \(abc\) conjecture, and his results give a second proof that (1) fails, explained at the end of Section~2. Sections~3 to~5 extend the construction to infinitely many \(n\) and determine the limit of the quality under the \(abc\) conjecture. Section~6 describes the checks, and Section~7 discusses work that appeared after the first draft of this paper.
+
+\sect{Proof of Theorem 1}
+\parthead{The identity}
+For \(D=p-q\) and \(P=pq\) one has
+\[
+ p^{11}-q^{11}=D^{11}+11PD^9+44P^2D^7+77P^3D^5+55P^4D^3+11P^5D .
+                                                                    \tag{3}
+\]
+This is a case of the Girard--Waring formula [3]. It can be checked with the power sums \(S_j=p^j+(-q)^j\), which start with \(S_0=2\), \(S_1=D\) and satisfy \(S_j=DS_{j-1}+PS_{j-2}\). An expansion of the same type is used in [1, Lemma 1].
+
+We apply (3) twice. First take \(p=(t+1)^2,\ q=(t-1)^2\), so that \(D=4t\) and \(P=A^2\), and multiply by \(A^5\). Then take \(p=t^2,\ q=1\), so that \(D=A\) and \(P=t^2\), and multiply by \(2^{16}t^5\). Now subtract the second expansion from the first. The left side becomes \(a_1+a_2+a_3+a_4\), and the right side is a combination of the products \(t^rA^{16-r}\) with \(r\) odd. The following table gives their coefficients, with a common factor \(2^{16}\) removed.
+\[
+\renewcommand{\arraystretch}{1.17}
+\begin{array}{c|rrrrrrrr}
+ r &1&3&5&7&9&11&13&15\\ \hline
+ \text{First}&11/2^{14}&55/2^{10}&77/2^6&11&44&64&0&0\\
+ \text{Second}&0&0&1&11&44&77&55&11\\ \hline
+ \text{Difference}&11/2^{14}&55/2^{10}&13/2^6&0&0&-13&-55&-11
+\end{array}
+\]
+The coefficients for \(r=7\) and \(r=9\) cancel, reducing the identity from twelve terms to ten. The remaining part of the right side is \(-a_5-\cdots-a_{10}\), so the ten integers in (2) have sum zero for every \(t\).
+
+\parthead{Primitivity and proper subsums}
+All ten terms are nonzero. The first is odd and the third is, up to its sign, a power of two, so the collective gcd is one. Only the first two terms are odd. The 2-adic valuations of the other eight are strictly increasing in the following order, for every \(k\ge1\).
+\[
+\begin{array}{c|rrrrrrrr}
+ i&10&9&8&4&7&6&5&3\\ \hline
+ \vv(a_i)& k+2&3k+6&5k+10&5k+16&11k+16&13k+16&15k+16&27k+16
+\end{array}
+\]
+A nonempty sum of even terms therefore has a unique term of least valuation, and it cannot vanish. A sum containing exactly one odd term is odd. Finally, if a proper subsum containing both odd terms were zero, then the remaining terms would form a nonempty sum of even terms that is also zero, which we have just excluded. Hence no nonempty proper subsum vanishes.
+
+\parthead{Size}
+The first term is at least \(t^{27}(t/2)^5=t^{32}/32\), and all ten polynomials have degree at most 32. Multiplication in (2) gives
+\[
+  \prod_{i=1}^{10}a_i=-2^{98}5^2 11^4 13^2\,t^{80}A^{80}.
+\]
+Since \(t\) is a power of two and \(1430=2\cdot5\cdot11\cdot13\), we have \(R(a)=\rad(1430A)\le1430A\). Consequently
+\[
+             \frac{H(a)}{R(a)^{15+\varepsilon}}
+               \ \ge\ \frac{t^{2-2\varepsilon}}{32\cdot1430^{15+\varepsilon}} ,
+\]
+and the right side tends to infinity with \(t\) when \(0<\varepsilon<1\). This proves Theorem~1. \(\blacksq\)
+
+\parthead{Granville's degree bound}
+Homogenize (2) to degree 32, so that the \(a_i\) become forms in two variables. The union of their zero sets is \(\{0,1,-1,\infty\}\), and they have no common zero, because the first two forms vanish only at \(\pm1\), where the third is nonzero. The ten forms span a space of dimension nine. Indeed their sum is zero, and the minor with rows \(a_1,\ldots,a_9\) and columns \(0,1,3,5,7,11,13,15,27\) of the coefficient matrix, in ascending degree, has determinant \(2^{98}5^2 11^5 13^2\).
+
+Granville [4, Proposition 1 and Lemma 7] showed that the conjecture would force \(D\le(2n-3)(Z-2)\) for \(n+1\) such forms of degree \(D\) that span a space of dimension \(n\) and vanish at \(Z\) points altogether. In our case \(n=9\), \(D=32\) and \(Z=4\), and \(32>(2\cdot9-3)(4-2)=30\). This is another proof that (1) fails for ten terms. The argument with integers given above does not depend on it.
+
+If one prefers polynomials in which all four points are finite, one can use \(g_i(s)=s^{32}a_i(2+1/s)\). These are integer polynomials of degree 32, since \(a_i(2)\ne0\). The invertible change of homogeneous coordinates \((T,U)=(2S+V,S)\) preserves the rank and the absence of common zeros, and the four zeros are now \(s=-1/2,-1,-1/3,0\).
+
+\sect{Infinitely many values of \texorpdfstring{\(n\)}{n}}
+A Pell equation produces infinitely many identities with the same two cancellations as in Section~2. The first gives Theorem~1.
+
+\lead{Theorem 2}Start with \((x,y)=(13,9)\) and iterate
+\[
+                         (x,y)\longmapsto(17x+24y,12x+17y).
+\]
+At every step, including the initial pair, set
+\[
+        a=\frac{x+3}{8},\qquad D=\frac{4a+1+y}{2},\qquad n=D+1 .
+\]
+For these values \(n=10,266,8962,304370,\ldots\) there are admissible \(n\)-tuples with \(H\asymp_n t^{4n-8}\) and \(R\ll_n t^2\) for every sufficiently large power \(t\) of two. Hence (1) fails for all such \(n\).
+
+The proof takes up the rest of this section and Sections~4 and~5.
+
+\parthead{The parameters}
+The recurrence multiplies \(x+y\sqrt2\) by the unit \(17+12\sqrt2\), which has norm one. Both coordinates strictly increase, so the resulting values of \(n\) are unbounded. The relations
+\[
+               x^2-2y^2=7,\qquad x\equiv5\pmod8,\qquad y\equiv1\pmod4
+\]
+hold for the initial pair and are preserved by the recurrence. Thus \(a\ge2\) is integral and \(D\) is odd. Substitution gives
+\[
+                  D(D-1)=4a(D+a-2).                                \tag{4}
+\]
+Define
+\[
+          d=D+2a-2,\qquad c=D-2a,\qquad M=d+c=2D-2 .
+\]
+Here \(c=(1+y)/2\) and \(d\) are positive odd integers, and \(2M=4n-8\).
+
+For \(0\le i\le(d-1)/2\) set
+\[
+           C_i=\frac d{d-i}\binom{d-i}{i},
+\]
+and put \(C_i=0\) for all other integers \(i\). The Girard--Waring formula [3], of which (3) is the case \(d=11\), now reads
+\[
+                p^d-q^d=\sum_i C_i(pq)^i(p-q)^{d-2i}.                \tag{5}
+\]
+It also follows from the recurrence used for (3). Indeed \(C_i=\binom{d-i}{i}+\binom{d-i-1}{i-1}\), with the second summand zero for \(i=0\), and by Pascal's identity these are the coefficients that the recurrence gives for \(S_d=p^d+(-q)^d\), starting with \(S_1=D'\) and \(S_2=(D')^2+2P\), where \(D'=p-q\) and \(P=pq\).
+
+\sect{Exactly two cancellations}
+Let \(A=t^2-1\) as before. We take the same two instances of (5) as in Section~2, now with multipliers \(A^c\) and \(2^M t^c\), and subtract. This gives
+\[
+\begin{aligned}
+ &A^c\big((t+1)^{2d}-(t-1)^{2d}\big)-2^Mt^c(t^{2d}-1)\\
+ &\hspace{25mm}=\sum_{\substack{1\le r<M\\ r\ {\rm odd}}} b_r\,t^r A^{M-r},\\
+ &\hspace{19mm} b_r=4^r C_{(d-r)/2}-2^M C_{(r-c)/2}.                \end{aligned}\tag{6}
+\]
+We claim that exactly two of the coefficients \(b_r\) are zero. For \(r<c\) only the first part of \(b_r\) is present and for \(r>d\) only the second, so \(b_r\ne0\) in both cases. In the remaining range write \(i=(d-r)/2\) and \(j=(r-c)/2\). Then \(i+j=2a-1\), and \(b_r=0\) means that
+\[
+                 F_i=\frac{4^{d-2i}C_i}{2^M C_{2a-1-i}}=1,
+                       \qquad 0\le i\le2a-1 .
+\]
+Write \(\rho_i=C_{i+1}/C_i=(d-2i)(d-2i-1)/((i+1)(d-i-1))\) for \(0\le i\le2a-2\). By (4), \(\rho_{a-1}=4\). Since \(M=2D-2\), we have \(F_{a-1}=4C_{a-1}/C_a=1\) and \(F_a=C_a/(4C_{a-1})=1\).
+
+It remains to see that \(F_i\ne1\) for all other \(i\). For \(u=i-(a-1)\) the ratio of consecutive values is
+\[
+ \frac{F_{i+1}}{F_i}=\frac{\rho_i\rho_{2a-2-i}}{16}
+  =\frac{(D^2-4u^2)((D-1)^2-4u^2)}
+         {16(a^2-u^2)((D+a-2)^2-u^2)}.
+\]
+The denominator is positive. If we subtract it from the numerator, the constant term vanishes by (4) and the quartic terms cancel. The difference is
+\[
+        4u^2\big(4a^2+4(D+a-2)^2-D^2-(D-1)^2\big),
+\]
+which is strictly positive for \(u\ne0\), since \(D+a-2\ge D\) and \(4D^2>D^2+(D-1)^2\). Hence \(F_i\) increases strictly on either side of the central equal pair \(F_{a-1}=F_a\), and it equals one only there. The only missing powers on the right in (6) are therefore \(r=D-2\) and \(r=D\).
+
+Now take the four terms on the left of (6) separately and move all nonzero terms on the right to the left. The number of terms is \(4+M/2-2=D+1=n\).
+
+\parthead{Independence of the middle terms}
+We call the terms with \(t^rA^{M-r}\) the middle terms. The polynomials \(t^r A^{M-r}\) for odd \(1\le r<M\) are linearly independent, because their orders at \(t=0\) are all distinct. In the next section we use this for the full set of these polynomials, including the two indices that were omitted, to rule out vanishing proper subsums.
+
+\sect{Admissibility and quality}
+Suppose that a nonempty proper subsum of the terms in (6), taken with their signs after moving everything to the left, vanishes identically as a polynomial in \(t\). Evaluation at \(t=0\) shows that the two terms containing \((t\pm1)^{2d}\) occur together or are absent together. The complementary subsum also vanishes, so we may suppose that both are absent.
+
+At \(t=1\) every middle term vanishes. Hence the two pure powers \(-2^Mt^{2d+c}\) and \(2^Mt^c\) must also occur together or both be absent. If they are absent, then a nonempty sum of middle terms vanishes, which contradicts their independence. If they are present, then by the second application of (5) their sum has a unique expansion in the full independent set. The omitted powers \(r=D-2\) and \(r=D\) correspond to \(j=a-1\) and \(j=a\) in that expansion, and they do occur there, since both \(C_{a-1}\) and \(C_a\) are positive. The middle terms of our subsum do not contain these two powers and therefore cannot cancel the pure powers. This is a contradiction, so no nonempty proper subsum vanishes identically.
+
+For fixed \(n\) there are only finitely many nonempty proper subsums, and each of them is a nonzero polynomial. All of them are thus nonzero at every sufficiently large \(t\). At \(t=2^k\) the first term is odd and a pure power term is, up to its sign, a power of two, so the tuple is primitive.
+
+The first term is monic of degree \(2M\). The pure powers have degrees \(2d+c\) and \(c\), and a middle term has degree \(2M-r\). Thus \(H\asymp_n t^{2M}\). All primes in the product divide
+\[
+                        2(t^2-1)\prod_{b_r\ne0}|b_r|.
+\]
+With \(n\) fixed, the product of the nonzero \(|b_r|\) is constant, and so \(R\ll_n t^2\). Comparing exponents gives \(H/R^{2n-5+\varepsilon}\gg_{n,\varepsilon}t^{2-2\varepsilon}\), which proves Theorem~2. \(\blacksq\)
+
+\parthead{The limit of the quality}
+For each family we have \(R\ge2\), \(\log R\le2\log t+O_n(1)\) and \(\log H=(4n-8)\log t+O_n(1)\). These estimates give the unconditional lower bound
+\[
+           \liminf_{k\to\infty}\frac{\log H}{\log R}\ge 2n-4 .
+\]
+If the \(abc\) conjecture is true, this is also the limit. The argument assumes the following form of \(abc\) [1, §1]. For every \(\delta>0\) there is a constant \(K_\delta>0\) such that coprime positive integers \(u,v\) satisfy \(u+v\le K_\delta\,\rad(uv(u+v))^{1+\delta}\). Apply this to \(u=1,\ v=t^2-1\). Since \(t\) is a power of two,
+\[
+             t^2\le K_\delta\,\rad\big(2(t^2-1)\big)^{1+\delta}
+                      \le K_\delta R^{1+\delta}.
+\]
+The last inequality holds because the pure powers contain the prime 2 and the first term contains \(A^c\). Consequently \(\liminf \log R/\log t\ge 2/(1+\delta)\) for every \(\delta>0\), while Theorem~2 shows that the limit superior is at most 2. Hence \(\log R/\log t\to2\) and \(\log H/\log t\to4n-8\), and the quality along each of the families tends to \(2n-4\).
+
+\clearpage
+\sect{Formal verification}
+The accompanying Lean~4 project proves Theorem~1 for every integer \(k\ge1\). The proof of the subsum condition differs slightly from Section~2. The nine terms other than \(a_1\) have distinct 2-adic valuations, so no nonempty sum of them vanishes, and a proper subset containing \(a_1\) has a nonempty complement among them.
+
+In the namespace \texttt{BrowkinBrzezinski}, \texttt{theorem\_one} states admissibility and the two bounds, \texttt{theorem\_one\_divergence} states that \(H/R^{15+\varepsilon}\to\infty\) for \(0<\varepsilon<1\), \texttt{counterexample\_exceeds} shows that every proposed constant in (1) fails for \(n=10\) and \(\varepsilon=1/2\), and \texttt{quality\_at\_least\_sixteen} gives the lower bound \(16\) for the limit superior. The formalization also refutes the case \(n=10\) of the \(n\)-conjecture as stated in PaperLib [2].
+
+As a second check, the condition on proper subsums is verified directly for \(t=2^{13j+1}\). Since \(2^{13}\equiv1\pmod{8191}\), the residues of the ten terms modulo \(8191\) do not depend on \(j\), and all 1,022 nonempty proper subsets can be checked one by one. Lean's kernel and the independent checker Nanoda accept the proofs, which use only the three standard axioms. Theorem~2 and the conditional limit in Section~5 are proved in the text only. A separate program in exact integer arithmetic reproduces the coefficients and the determinant in Sections~2 to~4.
+
+\sect{Concurrent work}
+The first draft of this paper is dated 8 December 2026. It already contained Theorems~1 and~2 and the limit of the quality under the \(abc\) conjecture. The arguments above are independent of the later work described here.
+
+A Lean proof that (1) fails for \(n=12\), based on an identity of the same type, appeared in Open Math Agents [10]. For \(n=4\), Høystad [6] proved the bound (1) and showed that \(H(a)/R(a)^3\) is unbounded.
+
+Sernau [11] gives a shorter formalization of work by Alpöge and collaborators, including a many-term bound with \((n-1)(n-2)/2\) in place of \(2n-5\) in (1). This is the Brownawell--Masser exponent for function fields [4]. The two exponents agree for \(n=3,4\). For ten terms the exponent in [11] is \(36\). Together with Theorem~1, the bound in [11] would place the limit superior of the quality between \(16\) and \(36\).
+
+OpenAI [9] and Sernau [11] also give formal proofs of \(abc\). Section~5 retains \(abc\) as an explicit hypothesis.
+
+\ai
+\clearpage
+\refs\raggedright\setlength{\parskip}{6pt}
+\refitem{1}{J. Browkin and J. Brzeziński, Some remarks on the \(abc\)-conjecture, \emph{Math. Comp.} 62 (1994), 931--939. \doi{10.1090/S0025-5718-1994-1218341-2}.}
+\refitem{2}{Google DeepMind, \emph{PaperLib}, \url{https://github.com/google-deepmind/formal-papers} (commit 4573418, accessed 24 December 2026).}
+\refitem{3}{H. W. Gould, The Girard--Waring power sum formulas for symmetric functions and Fibonacci sequences, \emph{Fibonacci Quart.} 37 (1999), 135--140. \doi{10.1080/00150517.1999.12428871}.}
+\refitem{4}{A. Granville, A sum formula for finite subspaces in function fields and extensions of the \(abc\)-conjecture, preprint, 2026. \arx{2611.39170}.}
+\refitem{5}{R. Hölzl, S. Kleine and F. Stephan, Improved lower bounds for strong \(n\)-conjectures, \emph{J. Aust. Math. Soc.} 119 (2025), 61--81. \doi{10.1017/S1446788725000084}.}
+\refitem{6}{S. Høystad, The sharp four-term Browkin--Brzeziński inequality and failure at slope three, Palomar Registry, 16 December 2026. \url{https://github.com/saasom/browkin-brzezinski-n4} (accessed 24 December 2026).}
+\refitem{7}{D. W. Masser, Open problems, in \emph{Proc. Symp. Analytic Number Theory}, Imperial College, London, 1985.}
+\refitem{8}{J. Oesterlé, Nouvelles approches du “théorème” de Fermat, Séminaire Bourbaki 694, \emph{Astérisque} 161--162 (1988), 165--186.}
+\refitem{9}{OpenAI, The \(abc\) conjecture, preprint, 11 December 2026. \url{https://github.com/openai/math} (accessed 24 December 2026).}
+\refitem{10}{Open Math Agents, \emph{A disproof of the \(n\)-conjecture for \(n=12\)}, Lean file submitted by the user avivorly, 13 December 2026. \url{https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/wp-n-conjecture.lean} (accessed 24 December 2026).}
+\refitem{11}{L. Sernau, \(abc\), Riemann, Vojta and related theorems, in Lean 4, 18 December 2026. \url{https://github.com/lsernau/abc-lean} (accessed 24 December 2026).}
+\end{document}

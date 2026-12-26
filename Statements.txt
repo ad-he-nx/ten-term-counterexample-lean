@@ -1,0 +1,20 @@
+TenTerm.height_and_radical (k : ℕ) (hk : 0 < k) :
+  have t := 2 ^ k;
+  BrowkinBrzezinski.Admissible (BrowkinBrzezinski.terms t) ∧
+    ↑t ^ 32 / 32 ≤ ↑(TenTerm.height (BrowkinBrzezinski.terms t)) ∧
+      ↑(BrowkinBrzezinski.productRadical (BrowkinBrzezinski.terms t)) ≤ 1430 * (↑t ^ 2 - 1)
+'TenTerm.height_and_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+TenTerm.ratio_diverges (ε : ℝ) (h0 : 0 < ε) (h1 : ε < 1) :
+  Filter.Tendsto
+    (fun k =>
+      have a := BrowkinBrzezinski.terms (2 ^ k);
+      ↑(TenTerm.height a) / ↑(BrowkinBrzezinski.productRadical a) ^ (15 + ε))
+    Filter.atTop Filter.atTop
+'TenTerm.ratio_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+TenTerm.no_uniform_bound (ε : ℝ) (h0 : 0 < ε) (h1 : ε < 1) (C : ℝ) :
+  ∃ a, BrowkinBrzezinski.Admissible a ∧ C * ↑(BrowkinBrzezinski.productRadical a) ^ (15 + ε) < ↑(TenTerm.height a)
+'TenTerm.no_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TenTerm.quality_lower_bound : 16 ≤ TenTerm.quality (TenTerm.nConjectureTuples 10)
+'TenTerm.quality_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+TenTerm.quality_prediction_fails : TenTerm.quality (TenTerm.nConjectureTuples 10) ≠ 15
+'TenTerm.quality_prediction_fails' depends on axioms: [propext, Classical.choice, Quot.sound]

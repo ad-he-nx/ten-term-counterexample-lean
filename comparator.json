@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TenTerm.height_and_radical",
+    "TenTerm.ratio_diverges",
+    "TenTerm.no_uniform_bound",
+    "TenTerm.quality_lower_bound",
+    "TenTerm.quality_prediction_fails"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

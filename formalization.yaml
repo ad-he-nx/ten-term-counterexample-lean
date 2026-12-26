@@ -1,0 +1,145 @@
+version: v0.4
+project:
+  name: A ten-term counterexample to the Browkin–Brzeziński n-conjecture
+  authors:
+    - Adam Henriksson
+  responsible_maintainers:
+    - Adam Henriksson
+  license: CC-BY-4.0
+  description: A family of admissible ten-tuples violates the Browkin–Brzeziński height bound for
+    every exponent 15 + ε with 0 < ε < 1. The limit superior of the quality over distinct admissible
+    ten-tuples is at least 16. The proofs are unconditional.
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11D72
+    - 11D75
+    - 68V20
+sources:
+  - type: paper
+    title: A ten-term counterexample to the Browkin–Brzeziński n-conjecture
+    authors:
+      - Adam Henriksson
+    location: v2, 26 Dec 2026, paper/Ten-Term-Counterexample.pdf
+    relationship: formalizes
+    note: The PDF and LaTeX source in paper/ are the copies in Ten-Term-Counterexample-Lean.zip.
+    id: https://zenodo.org/records/25649772
+  - type: paper
+    title: Some remarks on the abc-conjecture
+    authors:
+      - Jerzy Browkin
+      - Juliusz Brzeziński
+    id: https://doi.org/10.1090/S0025-5718-1994-1218341-2
+    relationship: background
+    note: The conjectured quality and the corresponding uniform height bound.
+  - type: software
+    title: PaperLib, UnitEquation.NConjecture
+    authors:
+      - Google DeepMind
+    id: https://github.com/google-deepmind/formal-papers/tree/4573418837ba257bb7b870b5536c64527b803642/PaperLib/NumberTheory/UnitEquation/NConjecture
+    relationship: background
+    note: Definitions of height, subsums and quality, and the criterion for a lower bound along
+      a sequence.
+  - type: paper
+    title: A sum formula for finite subspaces in function fields and extensions of the abc-conjecture
+    authors:
+      - Andrew Granville
+    id: https://arxiv.org/abs/2611.39170
+    relationship: background
+    note: Alternative degree argument in Section 2.
+  - type: paper
+    title: A ten-term counterexample to the Browkin–Brzeziński n-conjecture
+    authors:
+      - Adam Henriksson
+    id: https://zenodo.org/records/24964863
+    relationship: background
+    note: v1, 8 Dec 2026. The original construction disproves the conjectured bound for n=10 using
+      H ≥  t³²/32 and R ≤ 1430(t²-1).
+  - type: preprint and software
+    title: A ten-term counterexample to the Browkin–Brzeziński n-conjecture (preprint and Lean proof)
+    authors:
+      - Adam Henriksson
+    id: https://zenodo.org/records/25027509
+    relationship: background
+    note: First Lean proof, 10 Dec 2026. Revised preprint with a complete Lean proof of Theorem
+      1 for every k ≥ 1.
+status:
+  scope: Theorem 1 and its consequences for the quality at n = 10. Admissibility includes nonzero
+    entries, zero sum, collective gcd one and the exclusion of every nonempty proper zero subsum.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: TenTerm.height_and_radical
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: TenTerm.ratio_diverges
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: TenTerm.no_uniform_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: TenTerm.quality_lower_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: TenTerm.quality_prediction_fails
+      file: Solution.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models:
+        - GPT-6.2 Astra
+      tool_setup: Mathematical development, Lean formalization, programming and drafting as described
+        in the preprint.
+    - method: agent
+      models:
+        - GPT-6
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib, Comparator, Python and XeLaTeX for preparation and verification.
+  notes: AI tools assisted with research, programming, writing and formalization. GPT-6.2 Astra
+    was the principal AI tool used in developing the proofs. OpenAI Codex (GPT-6) prepared the comparison,
+    checked the theorem statements against the preprint and ran the local tests.
+alignment:
+  statements:
+    - source: Theorem 1, equation (2)
+      lean: TenTerm.height_and_radical
+      module: Solution
+      status: proved
+      note: At each positive exponent the ten coordinates are admissible and satisfy both explicit
+        inequalities.
+    - source: Theorem 1
+      lean: TenTerm.ratio_diverges
+      module: Solution
+      status: proved
+      note: The ratio $H/R^{15+ε}$ tends to infinity for every $0<ε<1$.
+    - source: Theorem 1, equation (1)
+      lean: TenTerm.no_uniform_bound
+      module: Solution
+      status: proved
+      note: For each such ε and every real constant there is an admissible ten-tuple exceeding the
+        proposed bound.
+    - source: Section 1, consequence of Theorem 1
+      lean: TenTerm.quality_lower_bound
+      module: Solution
+      status: proved
+      note: The limit superior over distinct admissible ten-tuples is at least 16.
+    - source: Section 1, consequence of Theorem 1
+      lean: TenTerm.quality_prediction_fails
+      module: Solution
+      status: proved
+      note: The limit superior differs from the conjectured value 15.
+fidelity:
+  divergences: Theorem 2 gives an unconditional extension to infinitely many values of n. Section
+    5 assumes rational abc for the exact limiting quality along each family. Both arguments are
+    in the text. The comparison establishes a lower bound for the limit superior at n = 10 and leaves
+    the upper bound open. The two original proof modules use Lean 4.36.0. The comparison states
+    the height and quality definitions in Mathlib and derives failure of the uniform bound for each
+    allowed exponent directly from the divergence theorem.
+review:
+  status: unchecked
+  notes: The preprint has not undergone peer review. The README describes local proof checks.
